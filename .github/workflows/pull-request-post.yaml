@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 'Set up Cloud SDK'
-        uses: 'google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db' # v3.0.1
+        uses: 'google-github-actions/setup-gcloud@v3.0.1'
       - name: 'Save Service account'
         run: 'echo "${{ secrets.TEST_GCLOUD_ACCOUNT }}" | base64 -d > test-lab-key.json'
 
@@ -37,7 +37,7 @@ jobs:
           echo "pr_num=$pr" > $GITHUB_OUTPUT
           echo "pr_ref=refs/pull/$pr/merge" >> $GITHUB_OUTPUT
           mkdir -p repo
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         if: steps.download.outcome == 'success'
         with:
           lfs: true
@@ -94,7 +94,7 @@ jobs:
           sarif-file: 'artifacts/results/kotlinova/kotlinova/merge.sarif'
           simple: true
       - name: Publish Test Results
-        uses: EnricoMi/publish-unit-test-result-action/linux@27d65e188ec43221b20d26de30f4892fad91df2f
+        uses: EnricoMi/publish-unit-test-result-action/linux@v2.22.0
         if: always() && steps.download.outcome == 'success'
         with:
           comment_mode: failures
