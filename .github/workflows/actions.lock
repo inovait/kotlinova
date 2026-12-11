@@ -7,7 +7,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
         - 'android-actions/setup-android@v4.0.4'
-        - 'burrunan/gradle-cache-action@v3.0.1'
+        - 'burrunan/gradle-cache-action@v3.0.3'
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
         - 'gradle/actions@v4.4.1'
@@ -16,7 +16,7 @@ workflows:
         - 'actions/setup-java@v6.3.0'
         - 'android-actions/setup-android@v4.0.4'
         - 'andymckay/cancel-action@0.3'
-        - 'burrunan/gradle-cache-action@v3.0.1'
+        - 'burrunan/gradle-cache-action@v3.0.3'
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
         - 'gradle/actions@v4.4.1'
@@ -34,7 +34,7 @@ workflows:
         - 'actions/setup-java@v6.3.0'
         - 'actions/upload-artifact@v7.0.2'
         - 'android-actions/setup-android@v4.0.4'
-        - 'burrunan/gradle-cache-action@v3.0.1'
+        - 'burrunan/gradle-cache-action@v3.0.3'
         - 'gradle/actions@v4.4.1'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
@@ -79,9 +79,9 @@ dependencies:
         commit: 'sha1-b9280e3f8986d7a8e91c7462efc0fa318010c8b1'
         owner_id: 74699
         repo_id: 236098397
-    'burrunan/gradle-cache-action@v3.0.1':
-        ref: 'v3.0.1'
-        commit: 'sha1-663fbad34e03c8f12b27f4999ac46e3d90f87eca'
+    'burrunan/gradle-cache-action@v3.0.3':
+        ref: 'v3.0.3'
+        commit: 'sha1-404534c34a2faa40430357a3183522a845b04f3b'
         owner_id: 68738476
         repo_id: 282982149
     'dawidd6/action-download-artifact@9dde25e7413c6123b6062d4c9fc954d6ff005cfc':

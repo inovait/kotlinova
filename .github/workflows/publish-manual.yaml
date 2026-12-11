@@ -38,7 +38,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: burrunan/gradle-cache-action@v3.0.1
+      - uses: burrunan/gradle-cache-action@v3.0.3
         with:
           debug: false
           concurrent: true
