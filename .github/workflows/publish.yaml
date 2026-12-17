@@ -59,7 +59,7 @@ jobs:
           version: '${{ env.OLD_VERSION }}'
       - run: "echo \"No feature or fix commits. Skipping build...\""
         if: "${{ steps.version-check.outputs.version == env.OLD_VERSION }}"
-      - uses: andymckay/cancel-action@0.3
+      - uses: andymckay/cancel-action@0.5
         if: "${{ steps.version-check.outputs.version == env.OLD_VERSION }}"
       - name: "Wait for cancel to stick"
         run: "sleep 99999"
