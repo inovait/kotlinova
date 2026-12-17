@@ -10,7 +10,7 @@ workflows:
         - 'burrunan/gradle-cache-action@v3.0.3'
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
-        - 'gradle/actions@v4.4.1'
+        - 'gradle/actions@v4.4.4'
     '.github/workflows/publish.yaml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -19,7 +19,7 @@ workflows:
         - 'burrunan/gradle-cache-action@v3.0.3'
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
-        - 'gradle/actions@v4.4.1'
+        - 'gradle/actions@v4.4.4'
         - 'inovait/actions-common@v11'
         - 'inovait/actions-common@v16'
         - 'ncipollo/release-action@v1.21.0'
@@ -35,7 +35,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'android-actions/setup-android@v4.0.4'
         - 'burrunan/gradle-cache-action@v3.0.3'
-        - 'gradle/actions@v4.4.1'
+        - 'gradle/actions@v4.4.4'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@v7.0.1'
 dependencies:
@@ -108,9 +108,9 @@ dependencies:
         commit: 'sha1-aa5489c8933f4cc7a4f7d45035b3b1440c9c10db'
         owner_id: 71461757
         repo_id: 219865964
-    'gradle/actions@v4.4.1':
-        ref: 'v4.4.1'
-        commit: 'sha1-ac638b010cf58a27ee6c972d7336334ccaf61c96'
+    'gradle/actions@v4.4.4':
+        ref: 'v4.4.4'
+        commit: 'sha1-748248ddd2a24f49513d8f472f81c3a07d4d50e1'
         owner_id: 124156
         repo_id: 743626948
     'inovait/actions-common@v10':
