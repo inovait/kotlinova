@@ -15,7 +15,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
         - 'android-actions/setup-android@v4.0.4'
-        - 'andymckay/cancel-action@0.3'
+        - 'andymckay/cancel-action@0.5'
         - 'burrunan/gradle-cache-action@v3.0.3'
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
@@ -69,9 +69,9 @@ dependencies:
         commit: 'sha1-be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd'
         owner_id: 69522701
         repo_id: 286780795
-    'andymckay/cancel-action@0.3':
-        ref: '0.3'
-        commit: 'sha1-b9280e3f8986d7a8e91c7462efc0fa318010c8b1'
+    'andymckay/cancel-action@0.5':
+        ref: '0.5'
+        commit: 'sha1-a955d435292c0d409d104b57d8e78435a93a6ef1'
         owner_id: 74699
         repo_id: 236098397
     'burrunan/gradle-cache-action@v3.0.3':
