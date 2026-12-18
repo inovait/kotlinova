@@ -40,12 +40,12 @@ import si.inova.kotlinova.navigation.di.NavigationInjection
 import si.inova.kotlinova.navigation.screenkeys.ScreenKey
 import kotlin.jvm.JvmSuppressWildcards
 
+// This function is a replacement for the original Nav3 NavDisplay, so it must be named the same
 @Deprecated(
    message = "Deprecated in favor of NavDisplay that takes a List<SceneStrategy>",
    level = DeprecationLevel.HIDDEN,
 )
 @Composable
-// This function is a replacement for the original Nav3 NavDisplay, so it must be named the same
 @Suppress("ComposableNaming")
 fun NavigationInjection.Factory.NavDisplay(
    initialHistory: () -> List<ScreenKey>,
@@ -69,8 +69,8 @@ fun NavigationInjection.Factory.NavDisplay(
    )
 }
 
-@Composable
 // This function is a replacement for the original Nav3 NavDisplay, so it must be named the same
+@Composable
 @Suppress("ComposableNaming")
 fun NavigationInjection.Factory.NavDisplay(
    initialHistory: () -> List<ScreenKey>,

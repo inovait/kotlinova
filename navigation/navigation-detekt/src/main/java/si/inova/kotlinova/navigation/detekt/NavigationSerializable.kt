@@ -1,5 +1,5 @@
 /*
- * Copyright 2023 INOVA IT d.o.o.
+ * Copyright 2026 INOVA IT d.o.o.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
  * files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
@@ -22,8 +22,9 @@ import dev.detekt.api.Finding
 import dev.detekt.api.RequiresAnalysisApi
 import dev.detekt.api.Rule
 import org.jetbrains.kotlin.analysis.api.KaSession
-import org.jetbrains.kotlin.analysis.api.analyze
+import org.jetbrains.kotlin.analysis.api.session.analyze
 import org.jetbrains.kotlin.analysis.api.symbols.KaClassSymbol
+import org.jetbrains.kotlin.analysis.api.symbols.classSymbol
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.psi.KtClass
@@ -45,7 +46,7 @@ class NavigationSerializable(config: Config) :
 
       if (klass.annotationEntries.none { it.shortName?.asString() == "Serializable" }) {
          analyze(klass) {
-            val classSymbol = klass.classSymbol ?: return
+            val classSymbol = klass.classSymbol ?: return@analyze
 
             reportOnFoundSuperclass(SCREEN_KEY_CLASS, classSymbol) {
                "Screen key ${klass.name ?: "UNKNOWN"} must have a @Serializable annotation."
@@ -62,13 +63,14 @@ class NavigationSerializable(config: Config) :
       }
    }
 
-   private inline fun KaSession.reportOnFoundSuperclass(
+   context(session: KaSession)
+   private inline fun reportOnFoundSuperclass(
       classId: ClassId,
       classSymbol: KaClassSymbol,
       message: () -> String,
    ) {
-      val screenKey = findClass(classId)
-      if (screenKey != null && classSymbol.isSubClassOf(screenKey)) {
+      val screenKey = session.findClass(classId)
+      if (screenKey != null && with(session) { classSymbol.isSubClassOf(screenKey) }) {
          report(
             Finding(
                Entity.from(classSymbol.psi!!),
