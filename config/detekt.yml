@@ -5,12 +5,6 @@ config:
   excludes:
     - 'kotlinovanavigation'
     - 'Compose'
-
-processors:
-  active: true
-  exclude:
-    - 'DetektProgressListener'
-
 console-reports:
   active: true
   exclude:
@@ -111,7 +105,7 @@ complexity:
     allowedLines: 60
     ignoreAnnotated:
       # Sometimes we are forced to have long compose methods, when listing long screens etc. Complexity checks should catch
-      # Most egregious
+      # Most eggregious
       - Composable
   LongParameterList:
     active: true
@@ -120,6 +114,13 @@ complexity:
     ignoreDefaultParameters: true
     ignoreDataClasses: true
     ignoreAnnotated: [ 'Inject', 'Provides', 'AssistedInject', 'Delete', 'Insert', 'Query', 'RawQuery', 'Update', 'Transaction', 'Composable' ]
+  LongParameterList/Compose:
+    active: true
+    allowedFunctionParameters: 8
+    allowedConstructorParameters: 8
+    ignoreDefaultParameters: true
+    ignoreDataClasses: true
+    ignoreAnnotated: [ 'Inject', 'Provides', 'AssistedInject', 'Delete', 'Insert', 'Query', 'RawQuery', 'Update', 'Transaction' ]
   MethodOverloading:
     active: false
     allowedOverloads: 6
@@ -131,23 +132,12 @@ complexity:
     active: false
     allowedDepth: 4
     ignoreAnnotated: [ 'Composable' ]
-  NestedScopeFunctions:
-    active: true
-    allowedDepth: 2
-    functions:
-      - 'kotlin.apply'
-      - 'kotlin.run'
-      - 'kotlin.with'
-      - 'kotlin.let'
-      - 'kotlin.also'
-  ReplaceSafeCallChainWithRun:
-    active: false
   StringLiteralDuplication:
     active: false
     excludes: *testFolders
     allowedDuplications: 3
     ignoreAnnotation: true
-    allowedWithLengthLessThan: true
+    allowedWithLengthLessThan: 4
     ignoreStringsRegex: '$^'
   TooManyFunctions:
     active: true
@@ -172,6 +162,10 @@ coroutines:
       - 'IO'
       - 'Default'
       - 'Unconfined'
+    ignoreAnnotated:
+      # withContext(Dispatchers.Default) is fine in Compose, as generally we don't fake it in tests
+      # (UI tests alwyays wait for things to actually show up)
+      - Composable
   RedundantSuspendModifier:
     active: true
   SleepInsteadOfDelay:
@@ -186,6 +180,8 @@ coroutines:
     active: true
   CoroutineLaunchedInTestWithoutRunTest:
     active: true
+  MissingStackTraceRecoverable:
+    active: false
 
 empty-blocks:
   active: true
@@ -444,7 +440,7 @@ ktlint:
   NoSemicolons:
     active: true
     autoCorrect: false
-  NoSingleLineBlockComment:
+  NoceBlockComment:
     active: false
     autoCorrect: false
     indentSize: 3
@@ -650,17 +646,12 @@ naming:
 
 performance:
   active: true
-  ArrayPrimitive:
-    active: true
-  CouldBeSequence:
-    active: true
-  ForEachOnRange:
-    active: true
-    excludes: *testFolders
   SpreadOperator:
     active: false
     excludes: *testFolders
   UnnecessaryPartOfBinaryExpression:
+    active: true
+  UnnecessarySubjectlessWhen:
     active: true
   UnnecessaryTemporaryInstantiation:
     active: true
@@ -680,20 +671,7 @@ potential-bugs:
   CastToNullableType:
     active: false
   Deprecation:
-    active: false
-  DontDowncastCollectionTypes:
     active: true
-  DoubleMutabilityForCollection:
-    active: true
-    mutableTypes:
-      - 'kotlin.collections.MutableList'
-      - 'kotlin.collections.MutableMap'
-      - 'kotlin.collections.MutableSet'
-      - 'java.util.ArrayList'
-      - 'java.util.LinkedHashSet'
-      - 'java.util.HashSet'
-      - 'java.util.LinkedHashMap'
-      - 'java.util.HashMap'
   ElseCaseInsteadOfExhaustiveWhen:
     active: false
     ignoredSubjectTypes: [ ]
@@ -701,11 +679,16 @@ potential-bugs:
     active: true
   EqualsWithHashCodeExist:
     active: true
-  ExitOutsideMain:
+  EqualsWithHashCodeUseSameFields:
     active: false
+    allowHashCodeSubset: false
+  ExitOutsideMain:
+    active: true
   ExplicitGarbageCollectionCall:
     active: true
   HasPlatformType:
+    active: false
+  IgnoredJavaDefaultMethod:
     active: false
   IgnoredReturnValue:
     active: true
@@ -732,16 +715,10 @@ potential-bugs:
       - Test
   InvalidRange:
     active: true
-  IteratorHasNextCallsNextMethod:
-    active: true
-  IteratorNotThrowingNoSuchElementException:
-    active: true
   LateinitUsage:
     active: false
     excludes: *testFolders
     ignoreOnClassesPattern: ''
-  MapGetWithNotNullAssertionOperator:
-    active: false
   MissingPackageDeclaration:
     active: true
     excludes: [ '**/*.kts' ]
@@ -749,6 +726,7 @@ potential-bugs:
     active: false
   NullableToStringCall:
     active: true
+    excludes: *testFolders
   PropertyUsedBeforeDeclaration:
     active: false
   UnconditionalJumpStatementInLoop:
@@ -764,7 +742,7 @@ potential-bugs:
   UnreachableCode:
     active: true
   UnsafeCallOnNullableType:
-    active: false
+    active: false # In some rare cases it makes sense to use !!
     excludes: *testFolders
   UnsafeCast:
     active: true
@@ -774,22 +752,110 @@ potential-bugs:
     active: true
   WrongEqualsTypeParameter:
     active: true
-  CharArrayToStringCall:
-    active: false
   MissingSuperCall:
     active: true
     mustInvokeSuperAnnotations:
       - 'androidx.annotation.CallSuper'
       - 'javax.annotation.OverridingMethodsMustInvokeSuper'
+  UnnamedParameterUse:
+    active: false
+standard-library:
+  active: true
+  AlsoCouldBeApply:
+    active: false
+  ArrayPrimitive:
+    active: true
+  CharArrayToStringCall:
+    active: false
+  CouldBeSequence:
+    active: true
+  DontDowncastCollectionTypes:
+    active: true
+  DoubleMutabilityForCollection:
+    active: true
+    mutableTypes:
+      - 'kotlin.collections.MutableList'
+      - 'kotlin.collections.MutableMap'
+      - 'kotlin.collections.MutableSet'
+      - 'java.util.ArrayList'
+      - 'java.util.LinkedHashSet'
+      - 'java.util.HashSet'
+      - 'java.util.LinkedHashMap'
+      - 'java.util.HashMap'
+  ForEachOnRange:
+    active: true
+    excludes: *testFolders
+  IteratorHasNextCallsNextMethod:
+    active: true
+  IteratorNotThrowingNoSuchElementException:
+    active: true
+  MapGetWithNotNullAssertionOperator:
+    active: true
   MissingUseCall:
     active: true
     excludes: *testFolders
-  UnnamedParameterUse:
+  MultilineRawStringIndentation:
+    active: true
+    indentSize: 3
+    trimmingMethods:
+      - 'trimIndent'
+      - 'trimMargin'
+  NestedScopeFunctions:
+    active: true
+    allowedDepth: 2
+    functions:
+      - 'kotlin.apply'
+      - 'kotlin.run'
+      - 'kotlin.with'
+      - 'kotlin.let'
+      - 'kotlin.also'
+  RedundantHigherOrderMapUsage:
+    active: true
+  ReplaceSafeCallChainWithRun:
     active: false
+  TrimMultilineRawString:
+    active: false
+    trimmingMethods:
+      - 'trimIndent'
+      - 'trimMargin'
+  UnnecessaryAny:
+    active: true
+  UnnecessaryApply:
+    active: true
+  UnnecessaryFilter:
+    active: true
+  UnnecessaryLet:
+    active: false # Sometimes code is cleaner with let
+  UnnecessaryReversed:
+    active: true
+  UseAnyOrNoneInsteadOfFind:
+    active: true
+  UseCheckNotNull:
+    active: true
+  UseCheckOrError:
+    active: true
+  UseEmptyCounterpart:
+    active: true
+  UseIfEmptyOrIfBlank:
+    active: true
+  UseIsNullOrEmpty:
+    active: true
+  UseLet:
+    active: false # Annoying with else if, https://github.com/detekt/detekt/issues/7134
+  UseOrEmpty:
+    active: true
+  UseRequire:
+    active: true
+  UseRequireNotNull:
+    active: true
+  UseSumOfInsteadOfFlatMapSize:
+    active: true
+  UselessCallOnNotNull:
+    active: true
 
 style:
   active: true
-  AlsoCouldBeApply:
+  AvoidDollarLiteralInterpolation:
     active: false
   BracesOnIfStatements:
     active: true
@@ -805,6 +871,8 @@ style:
     active: false
     includeElvis: true
   ClassOrdering:
+    active: false
+  CollapseAnnotationUseSiteTargets:
     active: false
   CollapsibleIfStatements:
     active: true
@@ -883,10 +951,13 @@ style:
         reason: "Not emitting anything from a flow usually results in an UI getting stuck"
   ForbiddenNamedParam:
     active: false
-    methods: []
+    methods: [ ]
   ForbiddenOptIn:
     active: false
-    markerClasses: []
+    markerClasses: [ ]
+  ForbiddenSuperclass:
+    active: false
+    parentClasses: []
   ForbiddenSuppress:
     active: false
     rules: [ ]
@@ -950,12 +1021,6 @@ style:
     active: true
   MultilineLambdaItParameter:
     active: false
-  MultilineRawStringIndentation:
-    active: true
-    indentSize: 3
-    trimmingMethods:
-      - 'trimIndent'
-      - 'trimMargin'
   NestedClassesVisibility:
     active: true
   NewLineAtEndOfFile:
@@ -966,6 +1031,8 @@ style:
     active: true
   ObjectLiteralToLambda:
     active: true
+  OneTopLevelClassOrObjectPerFile:
+    active: false
   OptionalAbstractKeyword:
     active: true
   OptionalUnit:
@@ -974,10 +1041,19 @@ style:
     active: true
   RedundantConstructorKeyword:
     active: true
+  RedundantExplicitOperatorCall:
+    active: true
+    operators:
+      - 'not'
+      - 'unaryPlus'
+      - 'unaryMinus'
+      - 'plus'
+      - 'minus'
+      - 'times'
+      - 'div'
+      - 'rem'
   RedundantExplicitType:
     active: false
-  RedundantHigherOrderMapUsage:
-    active: true
   RedundantVisibilityModifier:
     active: false
   ReturnCount:
@@ -1003,11 +1079,6 @@ style:
     excludeGuardClauses: true
   TrailingWhitespace:
     active: false
-  TrimMultilineRawString:
-    active: false
-    trimmingMethods:
-      - 'trimIndent'
-      - 'trimMargin'
   UnderscoresInNumericLiterals:
     active: true
     acceptableLength: 5
@@ -1015,24 +1086,22 @@ style:
   AbstractClassCanBeConcreteClass:
     active: false # As a library, we have lots of abstract classes that are only implemented outside
     ignoreAnnotated: [ 'Module', 'Component' ]
+    # Sometimes, classes must be abstract in tests to avoid executing them via JUnit
+    excludes: *testFolders
   AbstractClassCanBeInterface:
-    active: true
-  UnnecessaryAny:
-    active: true
-  UnnecessaryApply:
     active: true
   UnnecessaryBackticks:
     active: true
   UnnecessaryBracesAroundTrailingLambda:
     active: false
-  UnnecessaryFilter:
+  UnnecessaryChainedSafeCall:
+    active: true
+  UnnecessaryCompanionObjectAccess:
     active: true
   UnnecessaryInheritance:
     active: true
   UnnecessaryInnerClass:
     active: true
-  UnnecessaryLet:
-    active: false # Sometimes code is cleaner with let
   UnnecessaryParentheses:
     active: false # This rule can make precedence of operators confusing since we are prevented from inserting clarifying parentheses
     allowForUnclearPrecedence: false
@@ -1054,42 +1123,16 @@ style:
     allowedNames: '_|ignored|expected|serialVersionUID'
   UnusedVariable:
     active: true
-    aliases: ['UNUSED_VARIABLE', 'unused']
+    aliases: [ 'UNUSED_VARIABLE', 'unused' ]
     allowedNames: 'ignored|_'
-  UnnecessaryReversed:
-    active: true
-  UseAnyOrNoneInsteadOfFind:
-    active: true
   UseArrayLiteralsInAnnotations:
-    active: false
-  UseCheckNotNull:
-    active: true
-  UseCheckOrError:
     active: true
   UseDataClass:
     active: true
     allowVars: true
-  UseEmptyCounterpart:
-    active: true
-  UseIfEmptyOrIfBlank:
-    active: true
   UseIfInsteadOfWhen:
     active: true
     ignoreWhenContainingVariableDeclaration: false
-  UseIsNullOrEmpty:
-    active: true
-  UseLet:
-    active: false # Annoying with else if, https://github.com/detekt/detekt/issues/7134
-  UseOrEmpty:
-    active: true
-  UseRequire:
-    active: true
-  UseRequireNotNull:
-    active: true
-  UseSumOfInsteadOfFlatMapSize:
-    active: true
-  UselessCallOnNotNull:
-    active: true
   UtilityClassWithPublicConstructor:
     active: true
   VarCouldBeVal:
