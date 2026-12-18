@@ -26,7 +26,7 @@ workflows:
     '.github/workflows/pull-request-post.yaml':
         - 'actions/checkout@v7.0.1'
         - 'dawidd6/action-download-artifact@9dde25e7413c6123b6062d4c9fc954d6ff005cfc'
-        - 'enricomi/publish-unit-test-result-action@v2.22.0'
+        - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
         - 'sett-and-hive/sarif-to-comment-action@d6808eaef0d23c26905ca02ea3dd44e1e22c1dae'
     '.github/workflows/pull_request.yaml':
@@ -42,11 +42,6 @@ dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
         ref: 'v6.1.0'
         commit: 'sha1-55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
-        owner_id: 44036562
-        repo_id: 215566462
-    'actions/cache@v4':
-        ref: 'v4'
-        commit: 'sha1-0057852bfaa89a56745cba8c7296529d2fc39830'
         owner_id: 44036562
         repo_id: 215566462
     'actions/checkout@v7.0.1':
@@ -89,13 +84,6 @@ dependencies:
         commit: 'sha1-9dde25e7413c6123b6062d4c9fc954d6ff005cfc'
         owner_id: 9713907
         repo_id: 239218448
-    'enricomi/publish-unit-test-result-action@v2.22.0':
-        ref: 'v2.22.0'
-        commit: 'sha1-27d65e188ec43221b20d26de30f4892fad91df2f'
-        owner_id: 44700269
-        repo_id: 290227969
-        uses:
-            - 'actions/cache@v4'
     'enricomi/publish-unit-test-result-action@v2.26.0':
         ref: 'v2.26.0'
         commit: 'sha1-da5b7be67623cd59bbbd1a0ce4f022050a55605f'

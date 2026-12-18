@@ -94,7 +94,7 @@ jobs:
           sarif-file: 'artifacts/results/kotlinova/kotlinova/merge.sarif'
           simple: true
       - name: Publish Test Results
-        uses: EnricoMi/publish-unit-test-result-action/linux@v2.22.0
+        uses: EnricoMi/publish-unit-test-result-action/linux@v2.26.0
         if: always() && steps.download.outcome == 'success'
         with:
           comment_mode: failures
