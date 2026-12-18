@@ -72,7 +72,7 @@ class ScreenInjectionGenerator(private val codeGenerator: CodeGenerator, private
    override fun process(resolver: Resolver): List<KSAnnotated> {
       val screens = resolver.getSymbolsWithAnnotation(ANNOTATION_INJECT_NAVIGATION_SCREEN)
 
-      val (validScreens, invalidScreens) = screens.partition { it.validate() }
+      val (validScreens, invalidScreens) = screens.partition { it.validate(apiFeatures = apiFeatures) }
 
       if (validScreens.isNotEmpty() && !sharedTypesResolved) {
          ksTypeScreenKey = resolver.getClassDeclarationByNameOrThrow(SCREEN_KEY_BASE_CLASS.toString()).asStarProjectedType()

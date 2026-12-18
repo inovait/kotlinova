@@ -1,5 +1,5 @@
 /*
- * Copyright 2025 INOVA IT d.o.o.
+ * Copyright 2026 INOVA IT d.o.o.
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
  * files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
@@ -14,10 +14,9 @@
  *   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-package si.inova.kotlinova.core.logging
+@file:Suppress("Deprecation") // This is all deprecated
 
-import si.inova.kotlinova.core.logging.LogcatLogger.Companion.install
-import si.inova.kotlinova.core.logging.LogcatLogger.Companion.uninstall
+package si.inova.kotlinova.core.logging
 
 /**
  * Logger that [logcat] delegates to. Call [install] to install a new logger, the default is a

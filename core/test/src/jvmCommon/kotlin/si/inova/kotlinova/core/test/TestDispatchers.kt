@@ -23,6 +23,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.job
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlin.coroutines.ContinuationInterceptor
 import kotlin.coroutines.CoroutineContext
 import kotlin.coroutines.EmptyCoroutineContext
 
@@ -31,7 +32,7 @@ import kotlin.coroutines.EmptyCoroutineContext
  */
 @OptIn(ExperimentalStdlibApi::class)
 val TestScope.testDispatcherProvider: DispatcherProvider
-   get() = SingleDispatcherProvider(requireNotNull(coroutineContext[CoroutineDispatcher.Key]))
+   get() = SingleDispatcherProvider(requireNotNull(coroutineContext[ContinuationInterceptor.Key]) as CoroutineDispatcher)
 
 /**
  * [dispatch.core.MainImmediateCoroutineScope] based on a [TestScope.backgroundScope].

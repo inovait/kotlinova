@@ -52,7 +52,7 @@ class ScopedServiceInjectionGenerator(private val codeGenerator: CodeGenerator, 
    override fun process(resolver: Resolver): List<KSAnnotated> {
       val services = resolver.getSymbolsWithAnnotation(ANNOTATION_INJECT_SCOPED_SERVICE.toString())
 
-      val (validServices, invalidServices) = services.partition { it.validate() }
+      val (validServices, invalidServices) = services.partition { it.validate(apiFeatures = apiFeatures) }
 
       for (service in validServices) {
          try {
@@ -235,9 +235,9 @@ class ScopedServiceInjectionGenerator(private val codeGenerator: CodeGenerator, 
    }
 
    internal fun KSDeclaration.requireQualifiedName(): String =
-      requireNotNull(qualifiedName?.asString()) {
+      requireNotNull(qualifiedName) {
          "Qualified name was null for $this"
-      }
+      }.asString()
 
    internal fun KClass<*>.requireQualifiedName(): String =
       requireNotNull(qualifiedName) {
