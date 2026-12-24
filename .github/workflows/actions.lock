@@ -20,8 +20,7 @@ workflows:
         - 'enricomi/publish-unit-test-result-action@v2.26.0'
         - 'google-github-actions/setup-gcloud@v3.0.1'
         - 'gradle/actions@v6.4.1'
-        - 'inovait/actions-common@v11'
-        - 'inovait/actions-common@v16'
+        - 'inovait/actions-common@v20'
         - 'ncipollo/release-action@v1.21.0'
     '.github/workflows/pull-request-post.yaml':
         - 'actions/checkout@v7.0.1'
@@ -106,22 +105,14 @@ dependencies:
         commit: 'sha1-f63f4d2e88e37b49243907f7d80c52e36730a611'
         owner_id: 25609849
         repo_id: 585107377
-    'inovait/actions-common@v11':
-        ref: 'v11'
-        commit: 'sha1-2e9051a38c89379144f65507c39adde8a790bdd2'
+    'inovait/actions-common@v20':
+        ref: 'v20'
+        commit: 'sha1-783f4e01fda260aa7f95e9ba791908891d8436ba'
         owner_id: 25609849
         repo_id: 585107377
         uses:
             - 'actions/setup-node@v4'
             - 'inovait/actions-common@v10'
-            - 'nrwl/nx-set-shas@177b48373c6dc583ce0d9257ffb484bdd232fedf'
-    'inovait/actions-common@v16':
-        ref: 'v16'
-        commit: 'sha1-e39161d71d6b0200b425ed4145cc4cc080c4cf56'
-        owner_id: 25609849
-        repo_id: 585107377
-        uses:
-            - 'actions/setup-node@v4'
             - 'inovait/actions-common@v7'
             - 'nrwl/nx-set-shas@177b48373c6dc583ce0d9257ffb484bdd232fedf'
     'inovait/actions-common@v7':
